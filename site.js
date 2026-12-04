@@ -1,4 +1,4 @@
-// Mario PC: menú, volver arriba, frases del pie y medición de clics a WhatsApp (todas las páginas con menú)
+// Mario PC: menú, volver arriba, frases del pie y medición de clics a WhatsApp y visitas desde IA (todas las páginas con menú)
 (function () {
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -55,4 +55,33 @@
         var a = e.target.closest('a[href*="wa.me"]');
         if (a && window.gtag) gtag('event', 'whatsapp_click', { page_path: location.pathname, link_text: (a.textContent || '').trim().slice(0, 40) });
     });
+
+    // Visitas que llegan desde una IA (ChatGPT, Perplexity, Gemini, Claude, Copilot...).
+    // Google Analytics ya separa algunas en el canal "AI Assistant", pero no todas (Perplexity y Claude caen en "Referral").
+    // Este evento las junta a todas en uno solo: "visita_ia", con el nombre de la IA en "ia". Se manda una vez por visita.
+    // Para sumar otra IA, agregá una línea a la lista con el pedazo de su dominio y el nombre.
+    var IAS = [
+        ['chatgpt.com', 'ChatGPT'], ['chat.openai.com', 'ChatGPT'], ['openai.com', 'ChatGPT'],
+        ['perplexity', 'Perplexity'],
+        ['gemini.google', 'Gemini'], ['bard.google', 'Gemini'],
+        ['claude.ai', 'Claude'],
+        ['copilot.microsoft', 'Copilot'], ['bing.com/chat', 'Copilot'],
+        ['deepseek', 'DeepSeek'], ['grok.com', 'Grok'], ['x.ai', 'Grok'],
+        ['meta.ai', 'Meta AI'], ['you.com', 'You.com'], ['phind.com', 'Phind'], ['mistral.ai', 'Mistral']
+    ];
+    try {
+        var utm = (new URLSearchParams(location.search).get('utm_source') || '').toLowerCase();
+        var ref = '';
+        try { if (document.referrer) ref = new URL(document.referrer).hostname.toLowerCase() + new URL(document.referrer).pathname.toLowerCase(); } catch (e) {}
+        var ia = null;
+        for (var i = 0; i < IAS.length && !ia; i++) {
+            if (ref.indexOf(IAS[i][0]) !== -1 || utm.indexOf(IAS[i][0]) !== -1) ia = IAS[i][1];
+        }
+        var visto = false;
+        try { visto = sessionStorage.getItem('mpc_visita_ia') === '1'; } catch (e) {}
+        if (ia && !visto && window.gtag) {
+            gtag('event', 'visita_ia', { ia: ia, page_path: location.pathname });
+            try { sessionStorage.setItem('mpc_visita_ia', '1'); } catch (e) {}
+        }
+    } catch (e) {}
 })();
