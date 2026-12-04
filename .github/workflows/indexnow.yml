@@ -1,0 +1,53 @@
+# Avisa a Bing (y a los otros buscadores que usan IndexNow: Yandex, Seznam, Naver)
+# que la web cambió, así la vuelven a leer en horas y no en semanas.
+# ChatGPT y Copilot buscan con Bing, así que también ayuda a aparecer ahí.
+#
+# Corre solo cada vez que cambia algo de la web en main (a mano, por PR o por la publicación automática).
+# Espera a que GitHub Pages publique y manda todas las direcciones del sitemap.xml.
+# La clave es el archivo 6b9aaf2babcc63d34cb068d3ae4f7a67.txt de la raíz: no lo borres ni le cambies el nombre.
+name: Avisar a Bing (IndexNow)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**.html"
+      - "sitemap.xml"
+      - "blog-posts.js"
+  workflow_dispatch:
+
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Esperar a que la web se publique
+        run: sleep 120
+
+      - name: Mandar las direcciones del sitemap
+        env:
+          KEY: 6b9aaf2babcc63d34cb068d3ae4f7a67
+          HOST: www.mariopc.com.ar
+        run: |
+          python3 - <<'PY'
+          import json, os, re, urllib.request
+          urls = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", open("sitemap.xml", encoding="utf-8").read())
+          urls = [u.replace("&amp;", "&") for u in urls]
+          print("Direcciones:", *urls, sep="\n  ")
+          body = json.dumps({
+              "host": os.environ["HOST"],
+              "key": os.environ["KEY"],
+              "keyLocation": f"https://{os.environ['HOST']}/{os.environ['KEY']}.txt",
+              "urlList": urls,
+          }).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                       headers={"Content-Type": "application/json; charset=utf-8"})
+          try:
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  print("Respuesta:", r.status, "(200 o 202 = recibido)")
+          except urllib.error.HTTPError as e:
+              print("Respuesta:", e.code, e.read().decode()[:300])
+              # 422/403 suelen ser porque la clave todavía no está publicada: no frena nada.
+          PY

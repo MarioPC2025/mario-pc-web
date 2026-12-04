@@ -16,6 +16,27 @@ se publican).
    en el carrusel de Instagram de la home.
 5. Si algo falla, se abre un aviso (issue) con la etiqueta `instagram` y GitHub te manda un mail.
 
+## Reloj externo (cron-job.org) · desde el 1/12/2026
+
+GitHub no respeta el "cada 15 minutos" en este repo: en la práctica corría el workflow 2 o 3 veces por
+día, a cualquier hora (el 1/12 el post de las 19:30 no salió solo). Por eso lo despierta
+**cron-job.org** (cuenta de Mario), con dos tareas en hora de Buenos Aires:
+
+| tarea en cron-job.org | horario | qué llama |
+| --- | --- | --- |
+| Mario PC · Instagram y blog | todos los días 19:02, 19:32, 21:02, 21:32, 22:02 y 22:32 | `instagram-publicar.yml` (con `simular: false`) |
+| Mario PC · Cambios programados | todos los días 00:07 | `cambios-programados.yml` |
+
+- Por eso los horarios de la cola tienen que ser **19:00 (notas), 19:30 (posts) o 21:00 (especiales)**.
+  Otro horario sale en la próxima vuelta de la lista (o cuando GitHub corra solo).
+- Las tareas usan la clave de GitHub "Reloj cron-job.org (Mario PC)" (fine-grained, sin vencimiento,
+  solo permiso Actions de este repo). Si se borra o se regenera, hay que pegar la nueva en las dos
+  tareas de cron-job.org: Editar → Avanzado → encabezado `Authorization` = `Bearer <clave>`.
+- El encabezado `X-GitHub-Api-Version: 2022-11-28` deja de andar el **10/3/2028** (GitHub ya lo
+  marcó como viejo). Antes de esa fecha hay que cambiarlo por la versión nueva en las dos tareas.
+- Si cron-job.org falla varias veces seguidas, manda un mail. El cron propio de GitHub queda como
+  respaldo.
+
 ## Cosas que se pueden hacer a mano, desde la web de GitHub
 
 - **Pausar todo:** en `cola.json`, cambiar `"pausado": false` por `"pausado": true` y guardar
