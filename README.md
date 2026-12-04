@@ -206,3 +206,9 @@ El botón que dice 2002 (al lado del sol/luna) convierte el sitio en una página
 - Cómo funciona, qué se puede cambiar (como el contador de equipos reparados) y qué revisar cuando se agrega algo nuevo: `RETRO.md`.
 - Si agregás una página, copiale el script chico del `<head>`, `retro.css`, el botón y `retro.js` (los cuatro pasos están en `RETRO.md`).
 - Si cambiás `retro.css` o `retro.js`, subí su `?v=` en las 7 páginas (hoy van en `?v=2`).
+
+## Estadísticas y buscadores
+
+- **Google Analytics** (`G-VBVPJ6H5H5`): todas las páginas menos `estado.html`. Eventos propios: `whatsapp_click` (evento clave), `consulta_rapida`, `descarga_certificado`, `visita_ia` (llegó desde ChatGPT, Perplexity, Gemini, Claude, Copilot...; la IA va en el parámetro `ia`, lista en `site.js`) y los de los easter eggs.
+- **Search Console** y **Bing Webmaster Tools**: ahí se ve qué buscan antes de entrar. Bing tiene además "AI Performance" (cuándo Copilot cita la web).
+- **IndexNow** (`.github/workflows/indexnow.yml`): cada vez que cambia un `.html`, `sitemap.xml` o `blog-posts.js` en main, le avisa a Bing que vuelva a leer las páginas del sitemap. La clave es el `.txt` de 32 letras y números de la raíz: no lo borres. Si agregás una página nueva, sumala a `sitemap.xml` para que se avise también.
