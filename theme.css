@@ -1,17 +1,19 @@
 /* Mario PC: modo claro y switch de tema (compartido por todas las páginas) */
 
 html[data-theme="light"] {
-    --bg: #f4f6f5;
-    --bg-alt: #e9eeeb;
-    --white: #0d1210;
-    --muted: #4f5a56;
+    --bg: #f5f7f6;
+    --bg-alt: #eff2f1;
+    --white: #101412;
+    --muted: #54635c;
     --green: #087035;
     --green-dim: rgba(8, 112, 53, 0.08);
     --green-border: rgba(8, 112, 53, 0.28);
-    --bg-rgb: 244, 246, 245;
-    --ink-rgb: 13, 18, 16;
+    --bg-rgb: 245, 247, 246;
+    --ink-rgb: 16, 20, 18;
     --green-rgb: 8, 112, 53;
-    --white-rgb: 13, 18, 16;
+    --white-rgb: 16, 20, 18;
+    --gold: #6b6606;
+    --gold-border: rgba(107, 102, 6, 0.4);
     --red: #b42318;
     --cert-head: #d9e0dc;
     color-scheme: light;
@@ -117,17 +119,18 @@ html[data-theme="light"] img[src*="mercadopago-logo"] {
 
 /* El video siempre va en oscuro: recupera la paleta oscura */
 html[data-theme="light"] .rickroll-overlay {
-    --bg: #07090a;
-    --bg-alt: #0c0f10;
-    --white: #e8edea;
-    --muted: #788480;
+    --bg: #080a09;
+    --bg-alt: #0d100e;
+    --white: #e8edeb;
+    --muted: #7b8e85;
     --green: #1ddd65;
     --green-dim: rgba(29, 221, 101, 0.1);
     --green-border: rgba(29, 221, 101, 0.22);
-    --bg-rgb: 7, 9, 10;
+    --bg-rgb: 8, 10, 9;
     --ink-rgb: 255, 255, 255;
     --green-rgb: 29, 221, 101;
-    --white-rgb: 232, 237, 234;
+    --white-rgb: 232, 237, 235;
+    --gold: #f2e92c;
     --red: #ff9a9a;
     color-scheme: dark;
     color: var(--white);

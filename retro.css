@@ -46,6 +46,10 @@ html[data-retro] {
     --green: #000080;
     --green-fill: #000080;
     --ink-on-green: #ffffff;
+    --gold: #000080;
+    --gold-fill: #000080;
+    --gold-border: #808080;
+    --ink-on-gold: #ffffff;
     --green-dim: rgba(0, 0, 128, 0.08);
     --green-border: #808080;
     --bg-rgb: 192, 192, 192;
@@ -502,7 +506,7 @@ html[data-retro] .wa-sheet { box-shadow: var(--r-out), 3px 3px 0 rgba(0, 0, 0, 0
 html[data-retro] .wa-sheet-x { color: #000000; }
 /* El rickroll sigue en oscuro */
 html[data-retro] .rickroll-overlay {
-    --white: #e8edea; --muted: #a8b3af; --green: #ffff00; --green-border: #808080; --green-dim: rgba(255, 255, 0, 0.1);
+    --white: #e8edea; --muted: #a8b3af; --green: #ffff00; --green-border: #808080; --green-dim: rgba(255, 255, 0, 0.1); --gold: #ffff00;
     color: #e8edea;
 }
 
