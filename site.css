@@ -3,20 +3,25 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-    --bg: #07090a;
-    --bg-alt: #0c0f10;
-    --surface: #101415;
+    --bg: #080a09;
+    --bg-alt: #0d100e;
+    --surface: #151a17;
     --green: #1ddd65;
     --green-dim: rgba(var(--green-rgb), 0.1);
     --green-border: rgba(var(--green-rgb), 0.22);
-    --white: #e8edea;
-    --muted: #788480;
-    --bg-rgb: 7, 9, 10;
+    --white: #e8edeb;
+    --muted: #7b8e85;
+    --bg-rgb: 8, 10, 9;
     --ink-rgb: 255, 255, 255;
     --green-rgb: 29, 221, 101;
-    --white-rgb: 232, 237, 234;
+    --white-rgb: 232, 237, 235;
     --green-fill: #1ddd65;
     --ink-on-green: #030804;
+    /* Dorado: el verde girado 137,5° (ángulo áureo). Solo para precios, datos y la etiqueta "Recomendado". */
+    --gold: #f2e92c;
+    --gold-fill: #f2e92c;
+    --gold-border: rgba(242, 233, 44, 0.45);
+    --ink-on-gold: #080a09;
     --red: #ff9a9a;
     --cert-head: #262b28;
     --line: rgba(var(--ink-rgb), 0.07);
