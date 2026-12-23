@@ -4,11 +4,11 @@ slug: me-voy-a-las-sierras
 title: Me voy a las sierras: por qué Mario PC se muda a Cosquín
 image: blog/me-voy-a-las-sierras.jpg
 imageAlt: Ilustración de una caja de mudanza con orejas de gato asomando, frente a las sierras
-excerpt: Después de 93 compus arregladas, Mario PC se va a Cosquín, en el valle de Punilla. Te cuento por qué y cómo sigue todo.
+excerpt: Después de 93 compus arregladas en Buenos Aires, Mario PC se va a Cosquín, en el valle de Punilla. Te cuento por qué y cómo sigue todo.
 ---
 Esta nota es distinta a las demás. No trae ningún consejo para tu compu: te cuento algo que está pasando en mi vida y, por lo tanto, en Mario PC.
 
-Me mudo a Cosquín, en el valle de Punilla, Córdoba. Mañana, viernes 18 de diciembre, es mi último día en el taller de siempre, y en enero vuelvo a abrir en las sierras.
+Me mudo a Cosquín, en el valle de Punilla, Córdoba. Mañana, viernes 18 de diciembre, es mi último día atendiendo en Buenos Aires, y en enero vuelvo a abrir allá.
 
 ## Cómo empezó todo
 
