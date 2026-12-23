@@ -180,6 +180,7 @@ def main():
         if ig_user:
             cuenta = api("GET", ig_user, {"fields": "username"})
             log(f"Clave OK: conectada a @{cuenta.get('username')} (id {ig_user}).")
+            mostrar_vencimiento()
         else:
             cuenta = api("GET", "me", {"fields": "user_id,username"})
             log(f"Clave OK: conectada a @{cuenta.get('username')} (id {cuenta.get('user_id')}).")
@@ -246,6 +247,24 @@ def main():
         print("\n".join(errores), file=sys.stderr)
         return 1
     return 0
+
+
+def mostrar_vencimiento():
+    """Muestra hasta cuándo Meta deja usar la clave (la fecha que se renueva cada 90 días).
+    Es solo informativo: si Meta no contesta, la prueba sigue igual."""
+    try:
+        d = api("GET", "debug_token", {"input_token": TOKEN}).get("data", {})
+    except ErrorPublicacion as e:
+        log(f"No pude ver el vencimiento del acceso: {e}")
+        return
+
+    def dia(campo):
+        v = d.get(campo)
+        return datetime.fromtimestamp(v, TZ).strftime("%Y-%m-%d %H:%M") if v else "sin fecha"
+
+    log(f"Clave válida según Meta: {'sí' if d.get('is_valid') else 'no'} (tipo {d.get('type', '?')}).")
+    log(f"Acceso a los datos hasta: {dia('data_access_expires_at')} · clave: {dia('expires_at')}.")
+    log(f"Permisos: {', '.join(d.get('scopes', [])) or 'ninguno'}.")
 
 
 def avisar_renovacion(cola):
