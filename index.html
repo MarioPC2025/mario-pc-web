@@ -26,10 +26,10 @@
     <meta name="theme-color" content="#07090a">
     <script>try{if(localStorage.getItem('mpc-theme')==='light'){document.documentElement.setAttribute('data-theme','light');var m=document.querySelector('meta[name="theme-color"]');if(m)m.content='#f4f6f5'}}catch(e){}</script>
     <script>try{var r=/[?&]retro=([01])/.exec(location.search);if(r)localStorage.setItem('mpc-retro',r[1]);if(r?r[1]==='1':localStorage.getItem('mpc-retro')==='1')document.documentElement.setAttribute('data-retro','')}catch(e){if(/[?&]retro=1/.test(location.search))document.documentElement.setAttribute('data-retro','')}</script>
-    <link rel="stylesheet" href="/theme.css?v=3">
-    <link rel="stylesheet" href="/site.css?v=3">
+    <link rel="stylesheet" href="/theme.css?v=4">
+    <link rel="stylesheet" href="/site.css?v=4">
     <link rel="stylesheet" href="/pelusa.css?v=4">
-    <link rel="stylesheet" href="/retro.css?v=3">
+    <link rel="stylesheet" href="/retro.css?v=4">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
@@ -72,7 +72,7 @@
         .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); padding-top: 22px; }
         .fact { display: grid; gap: 4px; padding-right: 16px; }
         .fact + .fact { padding-left: 18px; border-left: 1px solid var(--line); }
-        .fact b { font-family: var(--font-display); font-weight: 400; font-size: 2rem; line-height: 1; color: var(--green); font-variant-numeric: tabular-nums; }
+        .fact b { font-family: var(--font-display); font-weight: 400; font-size: 2rem; line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums; }
         .fact span { font-size: 0.85rem; color: var(--muted); line-height: 1.35; }
 
         /* consulta rápida */
@@ -150,7 +150,7 @@
             display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: start; gap: 6px 18px;
             padding: 28px; border-radius: 6px; background: var(--surface); box-shadow: var(--ring);
         }
-        .offer.featured { box-shadow: 0 0 0 1px var(--green-border); }
+        .offer.featured { box-shadow: 0 0 0 1px var(--gold-border); }
         .offer > div { display: grid; gap: 8px; min-width: 0; }
         .offer h3 { font-family: var(--font-display); font-size: 2.1rem; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; padding-right: 108px; }
         .offer p { color: var(--muted); font-size: 1rem; line-height: 1.5; max-width: 46ch; }
@@ -161,13 +161,13 @@
         .ico svg { width: 22px; height: 22px; }
         .price { display: flex; align-items: baseline; gap: 8px; font-variant-numeric: tabular-nums; white-space: nowrap; }
         .price small { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--muted); }
-        .price b { font-family: var(--font-display); font-weight: 400; font-size: 2rem; line-height: 1; color: var(--green); }
+        .price b { font-family: var(--font-display); font-weight: 400; font-size: 2rem; line-height: 1; color: var(--gold); }
         .offer .price { margin-top: 6px; }
         .offer .price b { font-size: 2.6rem; }
         .tag {
             position: absolute; top: 28px; right: 28px;
             font-family: var(--font-mono); font-size: 0.8125rem;
-            color: var(--ink-on-green); background: var(--green-fill); padding: 4px 8px; border-radius: 3px;
+            color: var(--ink-on-gold); background: var(--gold-fill); padding: 4px 8px; border-radius: 3px;
         }
         .price-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; margin-top: 28px; }
         .price-row { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
@@ -1245,6 +1245,11 @@
     // Instagram
     // Agregá acá un objeto por cada publicación, la más nueva primero (ver README).
     const instagramPosts = [
+        { image: "instagram/cola/post24.jpg", url: "https://www.instagram.com/p/DhRIhljDmVR/" },
+        { image: "instagram/cola/post23.jpg", url: "https://www.instagram.com/p/DhEQjOFj1KO/" },
+        { image: "instagram/cola/post22.jpg", url: "https://www.instagram.com/p/Dg_G81NF1Mh/" },
+        { image: "instagram/cola/post21-01.jpg", url: "https://www.instagram.com/p/DgyPDXaFDxe/" },
+        { image: "instagram/cola/post20.jpg", url: "https://www.instagram.com/p/DgtFYwJn2Ws/" },
         { image: "instagram/cola/post19.jpg", url: "https://www.instagram.com/p/DggNav9DVDp/" },
         { image: "instagram/cola/post18.jpg", url: "https://www.instagram.com/p/DgbVg2pEeLm/" },
         { image: "instagram/cola/post17.jpg", url: "https://www.instagram.com/p/DgOwGDqAPHn/" },
@@ -1281,6 +1286,11 @@
     // Testimonios
     // Agregá acá un objeto por cada testimonio (ver README). "stars" va de 1 a 5; si no lo ponés, muestra 5.
     const testimonials = [
+        { text: "Lo súper recomiendo. De confianza. Precios acordes y por sobre todo te tira la justa", author: "Federico M.", stars: 5 },
+        { text: "Lo super recomiendo ! Hizo el trabajo rapidisimo , de un día para otro , buen precio , y encima me la trajo hasta la puerta de mi casa . Un genio mario , GRACIAS", author: "María Florencia R.", stars: 5 },
+        { text: "Muy conforme con el servicio brindado! Se nota que sabe mucho al respecto, y se maneja de manera muy profesional en todo momento, y de manera rápida. Sin embargo volveré a confiar en él para futuros soportes", author: "Celina N.", stars: 5 },
+        { text: "Destaco la explicación en detalle del trabajo que era necesario hacer y cómo se hizo: la transparencia. Así también el contacto directo para abordar consultas", author: "Marcos Z.", stars: 5 },
+        { text: "Buena atencion, buen dueño y buen trabajo, impecable su trabajo y la rapidez con la que lo hizo", author: "Juan Cruz T.", stars: 5 },
         { text: "Mario tiene mucha buena onda y profesionalidad, llevé mi compu para una limpieza interna y al día siguiente la tenía lista. Al iniciar y finalizar el pedido te envía un comprobante ligado con el servicio a realizar lo cual demuestra su atención al detalle. Lo recomiendo!", author: "Facundo F.", stars: 5 },
         { text: "Muy rápido y muy buen servicio.", author: "Agustin M.", stars: 5 },
         { text: "De mucha confianza y sinceramente trabajo rápido y eficiente, super recomendable y amigable, ya voy a volver.", author: "David E.", stars: 5 },

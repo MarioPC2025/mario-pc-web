@@ -12,17 +12,24 @@ Lo usan la web (este repo) y la app del taller (`mario-pc-app`). Este archivo de
 
 | Token | Oscuro (por defecto) | Claro | Uso |
 |---|---|---|---|
-| `--bg` | `#07090a` | `#f4f6f5` | Fondo |
-| `--bg-alt` | `#0c0f10` | `#e9eeeb` | Bandas alternadas |
-| `--surface` | `#101415` | `#ffffff` | Tarjetas y formularios |
-| `--white` | `#e8edea` | `#0d1210` | Texto principal |
-| `--muted` | `#788480` | `#4f5a56` | Texto secundario |
-| `--green` | `#1ddd65` | `#087035` | Acento: títulos destacados, precios, foco |
+| `--bg` | `#080a09` | `#f5f7f6` | Fondo |
+| `--bg-alt` | `#0d100e` | `#eff2f1` | Bandas alternadas |
+| `--surface` | `#151a17` | `#ffffff` | Tarjetas y formularios |
+| `--white` | `#e8edeb` | `#101412` | Texto principal |
+| `--muted` | `#7b8e85` | `#54635c` | Texto secundario |
+| `--green` | `#1ddd65` | `#087035` | Acento principal: títulos destacados, WhatsApp, foco |
 | `--green-fill` | `#1ddd65` | `#1ddd65` | Botón principal, con texto `#030804` |
+| `--gold` | `#f2e92c` | `#6b6606` | Segundo acento: precios y datos de la home |
+| `--gold-fill` | `#f2e92c` | `#f2e92c` | Etiqueta "Recomendado", con texto `#080a09` |
 | `--red` | `#ff9a9a` | `#b42318` | Solo para "cerrado" y la tarjeta rota |
 
-- Un solo acento: el verde. Va en la palabra destacada del título, los precios, el botón de WhatsApp y el foco.
-- Todos los pares de texto pasan WCAG AA en los dos temas (el gris más justo es 4.78:1).
+- **Paleta golden ratio** (diciembre 2026). Todo sale de la proporción áurea (φ = 1,618):
+  - **Tonos:** el dorado es el verde girado 137,5° (el ángulo áureo). Siguiendo el giro salen violeta `#d286f9`, celeste `#42c4f0` y rosa `#f986ba`: quedan de reserva (Instagram, easter eggs, categorías), no van en la web por ahora.
+  - **Grises:** cada escalón es 1,618 veces más claro (oscuro) o más oscuro (claro) que el anterior.
+  - **Cuánto de cada uno:** 61,8% fondos, 23,6% tarjetas y texto, 14,6% acento, y ese acento partido otra vez: 9% verde, 5,6% dorado.
+- El verde sigue mandando: la palabra destacada del título, el botón de WhatsApp y el foco. El dorado solo va en precios, los números del hero y la etiqueta "Recomendado". Nada más.
+- Todos los pares de texto pasan WCAG AA en los dos temas (el gris más justo es 5.08:1; el dorado del modo claro, 5.28:1).
+- En el modo 2002 `--gold` vale lo mismo que `--green` (azul marino), así que ahí no hay segundo acento.
 
 ## Tipografía
 
