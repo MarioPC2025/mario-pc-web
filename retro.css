@@ -595,6 +595,8 @@ html[data-retro] .retro-ie404 { width: calc(100% - 24px); max-width: 760px; marg
    ============================================================ */
 html[data-retro] #blogList .wrap,
 html[data-retro] #noteView .note-article { background: #000000; color: #ffffff; box-shadow: var(--r-field); padding-block: 22px; }
+html[data-retro] #noteView .note-body strong { color: #ffff66; }
+html[data-retro] #noteView .note-body li::before { background: #ffff66; }
 html[data-retro] #blogList .notes-grid { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; gap: 34px; }
 html[data-retro] #blogList .note-card { background: #000000; box-shadow: none; border: 0; transform: none !important; }
 html[data-retro] #blogList .note-card-media { background: #000000; aspect-ratio: auto; }
