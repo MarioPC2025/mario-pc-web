@@ -1,7 +1,11 @@
 {
-  "cerrado": false,
-  "hasta": "",
-  "mensaje": "",
+  "cerrado": true,
+  "hasta": "2027-01-03",
+  "mensaje": "Cerrado por mudanza · Vuelvo el lunes 4/1, desde Cosquín",
+  "aviso": {
+    "hasta": "2027-01-03",
+    "texto": "Ya estoy en Cosquín: vuelvo a atender el lunes 4 de enero, para todo el valle de Punilla."
+  },
   "feriados": [
     "2026-10-09",
     "2026-10-12",
