@@ -80,8 +80,12 @@ sin que vuelvas a autorizarla. La fecha está en `cola.json` (`renovar_acceso_an
 antes se abre un aviso solo. Para renovarlo:
 
 1. Entrá a developers.facebook.com/tools/explorer, con la app "Mario PC publicador" elegida.
-2. Tocá "Generate Access Token" y aceptá (marcando la página Mariopc.com.ar y @mariopc.com.ar).
+2. Tocá "Generate Access Token" y aceptá. Si te pide elegir, marcá la página Mariopc.com.ar y
+   @mariopc.com.ar (si ya las habías autorizado, puede no preguntar).
 3. En `cola.json`, cambiá `renovar_acceso_antes` a 90 días después de hoy.
+4. Para comprobarlo: Actions → "Instagram · publicar" → Run workflow, con la casilla de simular
+   marcada. En el paso "Publicar lo que toca" tiene que decir "Acceso a los datos hasta:" con la
+   fecha nueva.
 
 La clave de `IG_TOKEN` sigue siendo la misma. Si Instagram rechaza la clave igual (llega un aviso
 de error con "renovala desde el Explorador"), hay que sacar una nueva clave de página (el mismo
